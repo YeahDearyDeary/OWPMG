@@ -82,11 +82,14 @@ ingameplayer = pygame.Rect(100, 100, 50, 50)
 def draw():
     screen.fill((128, 128, 128))
     pygame.draw.rect(screen, (255, 0, 0), ingameplayer)
+    manager.draw_ui(screen)
+    pygame.display.update()
 
 
 def completeupdate():
     pygame.display.update()
     manager.update(time)
+    
 
 
 #Game Stuff
@@ -1305,6 +1308,9 @@ while True:
                 sys.exit()
             elif event.ui_element == close_settings_button:
                 settings_panel.hide()
+        if event.type == pygame_gui.UI_DROP_DOWN_MENU_CHANGED:
+            if event.ui_element == resolution_dropdown:
+                print()
             
     # Makes the buttons and stuff work
     manager.process_events(event)
