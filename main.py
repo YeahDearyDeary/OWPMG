@@ -9,86 +9,7 @@ import city
 import math
 import random
 
-# Visuals
-screen_size = (1500, 750)
 
-pygame.init()
-
-screen = pygame.display.set_mode(screen_size)
-pygame.display.set_caption("OWPMG")
-manager = pygame_gui.UIManager(screen_size)
-clock = pygame.time.Clock()
-
-#Menu Buttons
-startgame_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((1250, 200), (150, 75)),
-    text="Start Game",
-    manager=manager)
-continue_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((1250, 300), (150, 75)),
-    text="Continue",
-    manager=manager
-)
-settings_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((1250, 400), (150, 75)),
-    text="Settings",
-    manager=manager
-)
-quit_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((1250, 500), (150, 75)),
-    text="Quit",
-    manager=manager
-)
-
-#settings panel
-settings_panel = pygame_gui.elements.UIPanel(
-    relative_rect=pygame.Rect((screen_size[0] // 2 - 200, screen_size[1] // 2 - 200), (400, 400)),
-    manager=manager,
-    visible=False
-)
-
-pygame_gui.elements.UILabel(
-    relative_rect=pygame.Rect((settings_panel.relative_rect.width // 2 - 190, 10), (380, 30)),
-    text="Settings",
-    manager=manager,
-    container=settings_panel
-)
-
-pygame_gui.elements.UILabel(
-    relative_rect=pygame.Rect((10, 50), (380, 30)),
-    text="Resolution: 1500x750",
-    manager=manager,
-    container=settings_panel
-)
-
-resolution_dropdown = pygame_gui.elements.UIDropDownMenu(
-    options_list=["800x600", "1024x768", "1280x720", "1366x768", "1440x900", "1600x900", "1920x1080"],
-    starting_option="Resolution",
-    relative_rect=pygame.Rect((10, 90), (380, 30)),
-    manager=manager,
-    container=settings_panel
-)
-
-close_settings_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((10, 10), (50, 20)),
-    text="Close",
-    manager=manager,
-    container=settings_panel
-)
-
-
-ingameplayer = pygame.Rect(100, 100, 50, 50)
-
-def draw():
-    screen.fill((128, 128, 128))
-    pygame.draw.rect(screen, (255, 0, 0), ingameplayer)
-    manager.draw_ui(screen)
-    pygame.display.update()
-
-
-def completeupdate():
-    pygame.display.update()
-    manager.update(time)
     
 
 
@@ -1289,6 +1210,106 @@ def start_game():
     showday()
     actionchoice()
 
+# Visuals
+screen_size = (1500, 750)
+
+pygame.init()
+
+screen = pygame.display.set_mode(screen_size)
+pygame.display.set_caption("OWPMG")
+manager = pygame_gui.UIManager(screen_size)
+clock = pygame.time.Clock()
+
+#Menu Buttons
+startgame_button = pygame_gui.elements.UIButton(
+    relative_rect=pygame.Rect((1250, 200), (150, 75)),
+    text="Start Game",
+    manager=manager)
+continue_button = pygame_gui.elements.UIButton(
+    relative_rect=pygame.Rect((1250, 300), (150, 75)),
+    text="Continue",
+    manager=manager
+)
+settings_button = pygame_gui.elements.UIButton(
+    relative_rect=pygame.Rect((1250, 400), (150, 75)),
+    text="Settings",
+    manager=manager
+)
+quit_button = pygame_gui.elements.UIButton(
+    relative_rect=pygame.Rect((1250, 500), (150, 75)),
+    text="Quit",
+    manager=manager
+)
+
+#settings panel
+
+settings = {
+    "resolution": "1500x750"
+}
+
+settings_panel = pygame_gui.elements.UIPanel(
+    relative_rect=pygame.Rect((screen_size[0] // 2 - 200, screen_size[1] // 2 - 200), (400, 400)),
+    manager=manager,
+    visible=False
+)
+
+pygame_gui.elements.UILabel(
+    relative_rect=pygame.Rect((settings_panel.relative_rect.width // 2 - 190, 10), (380, 30)),
+    text="Settings",
+    manager=manager,
+    container=settings_panel
+)
+
+current_resolution = pygame_gui.elements.UILabel(
+    relative_rect=pygame.Rect((10, 50), (380, 30)),
+    text="Resolution: 1500x750",
+    manager=manager,
+    container=settings_panel
+)
+
+resolution_dropdown = pygame_gui.elements.UIDropDownMenu(
+    options_list=[
+        "800x600",
+        "1024x768",
+        "1280x720",
+        "1366x768",
+        "1440x900",
+        "1500x750",
+        "1600x900",
+        "1920x1080",
+    ],
+    starting_option="1500x750",
+    relative_rect=pygame.Rect((10, 90), (380, 30)),
+    manager=manager,
+    container=settings_panel,
+)
+
+close_settings_button = pygame_gui.elements.UIButton(
+    relative_rect=pygame.Rect((10, 10), (50, 20)),
+    text="Close",
+    manager=manager,
+    container=settings_panel
+)
+
+
+ingameplayer = pygame.Rect(100, 100, 50, 50)
+
+def menudraw():
+    screen.fill((128, 128, 128))
+    manager.draw_ui(screen)
+
+def gamedraw():
+    screen.fill ((20, 20, 20))
+    pygame.draw.rect(screen, (255, 0, 0), ingameplayer)
+    
+    
+
+
+def completeupdate():
+    pygame.display.update()
+    
+gamerunning = False
+
 while True:
     time = clock.tick(60) / 1000.0
     
@@ -1299,7 +1320,12 @@ while True:
         
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
             if event.ui_element == startgame_button:
-                print("Works")
+                gamerunning = True
+                startgame_button.hide()
+                settings_button.hide()
+                quit_button.hide()
+                settings_panel.hide()
+
             elif event.ui_element == settings_button:
                 settings_panel.show()
                 print("Settings")
@@ -1310,19 +1336,31 @@ while True:
                 settings_panel.hide()
         if event.type == pygame_gui.UI_DROP_DOWN_MENU_CHANGED:
             if event.ui_element == resolution_dropdown:
+                width, height = map(int, event.text.split("x"))
+                current_res = (width, height)
+
+                screen = pygame.display.set_mode(current_res)
+                manager.set_window_resolution(current_res)
+                
                 print()
             
-    # Makes the buttons and stuff work
-    manager.process_events(event)
+        # Makes the buttons and stuff work
+        manager.process_events(event)
     
+    manager.update(time)
+
+    if not gamerunning:
+        menudraw()
+    else:
+        gamedraw()
+
+
+     
     completeupdate()
-    draw()
-    manager.draw_ui(screen)
     
     
     
-    pygame.display.flip()
-    clock.tick(60)
+    
     
 
 
