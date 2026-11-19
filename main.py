@@ -1302,7 +1302,12 @@ def gamedraw():
     screen.fill ((20, 20, 20))
     pygame.draw.rect(screen, (255, 0, 0), ingameplayer)
     
-    
+def hidemenu():
+    startgame_button.hide()
+    settings_button.hide()
+    quit_button.hide()
+    settings_panel.hide()
+
 
 
 def completeupdate():
@@ -1321,10 +1326,8 @@ while True:
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
             if event.ui_element == startgame_button:
                 gamerunning = True
-                startgame_button.hide()
-                settings_button.hide()
-                quit_button.hide()
-                settings_panel.hide()
+                hidemenu()
+                
 
             elif event.ui_element == settings_button:
                 settings_panel.show()
