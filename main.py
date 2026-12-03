@@ -1222,23 +1222,27 @@ clock = pygame.time.Clock()
 
 #Menu Buttons
 startgame_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((1250, 200), (150, 75)),
+    relative_rect=pygame.Rect((-200, 200), (150, 75)),
     text="Start Game",
-    manager=manager)
+    manager=manager,
+    anchors={'right': 'right'})
 continue_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((1250, 300), (150, 75)),
+    relative_rect=pygame.Rect((-200, 300), (150, 75)),
     text="Continue",
-    manager=manager
+    manager=manager,
+    anchors={'right': 'right'}
 )
 settings_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((1250, 400), (150, 75)),
+    relative_rect=pygame.Rect((-200, 400), (150, 75)),
     text="Settings",
-    manager=manager
+    manager=manager,
+    anchors={'right': 'right'}
 )
 quit_button = pygame_gui.elements.UIButton(
-    relative_rect=pygame.Rect((1250, 500), (150, 75)),
+    relative_rect=pygame.Rect((-200, 500), (150, 75)),
     text="Quit",
-    manager=manager
+    manager=manager,
+    anchors={'right': 'right'}
 )
 
 #settings panel
@@ -1246,27 +1250,24 @@ quit_button = pygame_gui.elements.UIButton(
 settings = {
     "resolution": "1500x750"
 }
-
 settings_panel = pygame_gui.elements.UIPanel(
-    relative_rect=pygame.Rect((screen_size[0] // 2 - 200, screen_size[1] // 2 - 200), (400, 400)),
+    relative_rect=pygame.Rect((0, 0), (400, 400)),
     manager=manager,
-    visible=False
+    visible=False,
+    anchors={'center': 'center'}
 )
-
 pygame_gui.elements.UILabel(
-    relative_rect=pygame.Rect((settings_panel.relative_rect.width // 2 - 190, 10), (380, 30)),
+    relative_rect=pygame.Rect((5, 10), (380, 30)),
     text="Settings",
     manager=manager,
     container=settings_panel
 )
-
 current_resolution = pygame_gui.elements.UILabel(
-    relative_rect=pygame.Rect((10, 50), (380, 30)),
-    text="Resolution: 1500x750",
+    relative_rect=pygame.Rect((5, 60), (380, 30)),
+    text="Resolution",
     manager=manager,
     container=settings_panel
 )
-
 resolution_dropdown = pygame_gui.elements.UIDropDownMenu(
     options_list=[
         "800x600",
@@ -1283,13 +1284,35 @@ resolution_dropdown = pygame_gui.elements.UIDropDownMenu(
     manager=manager,
     container=settings_panel,
 )
-
 close_settings_button = pygame_gui.elements.UIButton(
     relative_rect=pygame.Rect((10, 10), (50, 20)),
     text="Close",
     manager=manager,
     container=settings_panel
 )
+
+# ingame buttons
+
+character_button = pygame_gui.elements.UIButton(
+    relative_rect=pygame.Rect((-200, -125), (150, 75)),
+    text="Character",
+    manager=manager,
+    visible=False,
+    anchors={'right': 'right', 'bottom': 'bottom'},
+)
+character_panel = pygame_gui.elements.UIPanel(
+    relative_rect=pygame.Rect((0, 0), (600, 600)),
+    manager=manager,
+    visible=False,
+    anchors={'center': 'center'}
+)
+close_character_button = pygame_gui.elements.UIButton(
+    relative_rect=pygame.Rect((-100, 10), (75, 25)),
+    text="Close",
+    manager=manager,
+    container=character_panel,
+    anchors={'top': 'top', 'right': 'right'}
+    )
 
 
 ingameplayer = pygame.Rect(100, 100, 50, 50)
@@ -1300,6 +1323,7 @@ def menudraw():
 
 def gamedraw():
     screen.fill ((20, 20, 20))
+    manager.draw_ui(screen)
     
     
 def loadplayer():
@@ -1307,8 +1331,10 @@ def loadplayer():
 def hidemenu():
     startgame_button.hide()
     settings_button.hide()
+    continue_button.hide()
     quit_button.hide()  
-
+def showgame():
+    character_button.show()
 
 
 def completeupdate():
@@ -1328,7 +1354,6 @@ while True:
             if event.ui_element == startgame_button:
                 gamerunning = True
                 hidemenu()
-
             elif event.ui_element == settings_button:
                 settings_panel.show()
                 print("Settings")
@@ -1337,6 +1362,14 @@ while True:
                 sys.exit()
             elif event.ui_element == close_settings_button:
                 settings_panel.hide()
+            elif event.ui_element == character_button:
+                if character_panel.visible:
+                    character_panel.hide()
+                else:
+                    character_panel.show()
+            elif event.ui_element == close_character_button:
+                character_panel.hide()
+
         if event.type == pygame_gui.UI_DROP_DOWN_MENU_CHANGED:
             if event.ui_element == resolution_dropdown:
                 width, height = map(int, event.text.split("x"))
@@ -1356,6 +1389,7 @@ while True:
         menudraw()
     else:
         gamedraw()
+        showgame()
 
 
      
