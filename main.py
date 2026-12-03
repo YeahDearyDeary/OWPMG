@@ -1307,6 +1307,12 @@ ahn_label = pygame_gui.elements.UILabel(
     visible=False,
     anchors={'top': 'top', 'left': 'left'}
 )
+bottom_bar = pygame_gui.elements.UIPanel(
+    relative_rect=pygame.Rect((0, 0), (screen_size[0], 100)),
+    manager=manager,
+    visible=False,
+    anchors={'bottom': 'bottom'}
+)
 # ingame buttons
 
 character_button = pygame_gui.elements.UIButton(
@@ -1328,7 +1334,8 @@ close_character_button = pygame_gui.elements.UIButton(
     manager=manager,
     container=character_panel,
     anchors={'top': 'top', 'right': 'right'}
-    )
+)
+
 
 
 ingameplayer = pygame.Rect(100, 100, 50, 50)
@@ -1352,6 +1359,7 @@ def hidemenu():
 def showgame():
     day_label.show()
     ahn_label.show()
+    bottom_bar.show()
     character_button.show()
 
 
