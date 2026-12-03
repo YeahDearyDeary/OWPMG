@@ -1291,6 +1291,22 @@ close_settings_button = pygame_gui.elements.UIButton(
     container=settings_panel
 )
 
+
+# Ingame UI
+day_label = pygame_gui.elements.UILabel(
+    relative_rect=pygame.Rect((5, 10), (100, 30)),
+    text=f"Day: {days}",
+    manager=manager,
+    visible=False,
+    anchors={'top': 'top', 'left': 'left'}
+)
+ahn_label = pygame_gui.elements.UILabel(
+    relative_rect=pygame.Rect((5, 50), (100, 30)),
+    text=f"Ahn: {ahn}",
+    manager=manager,
+    visible=False,
+    anchors={'top': 'top', 'left': 'left'}
+)
 # ingame buttons
 
 character_button = pygame_gui.elements.UIButton(
@@ -1334,6 +1350,8 @@ def hidemenu():
     continue_button.hide()
     quit_button.hide()  
 def showgame():
+    day_label.show()
+    ahn_label.show()
     character_button.show()
 
 
